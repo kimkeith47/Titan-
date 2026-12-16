@@ -1,414 +1,1716 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b1c">
-
-  <title>Titan AI</title>
-  <meta name="description" content="Titan AI — Your intelligent workspace.">
-
-  <link rel="icon" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-
-<body>
-
-  <!-- Animated atmosphere -->
-  <div class="titan-atmosphere">
-    <div class="smoke smoke-one"></div>
-    <div class="smoke smoke-two"></div>
-    <div class="smoke smoke-three"></div>
-    <div class="atmosphere-glow"></div>
-  </div>
-
-  <div class="app-container">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
-      <div class="sidebar-header">
-
-        <a href="#" class="brand" id="brandHome">
-          <div class="brand-icon">T</div>
-          <span>Titan AI</span>
-        </a>
-
-        <button class="sidebar-toggle" id="sidebarClose" aria-label="Close sidebar">
-          <span>‹</span>
-        </button>
-
-      </div>
-
-      <!-- Main navigation -->
-      <div class="sidebar-navigation">
-
-        <button class="sidebar-action active" id="newChatButton">
-          <span class="action-icon">＋</span>
-          <span>New chat</span>
-        </button>
-
-        <button class="sidebar-action" id="searchButton">
-          <span class="action-icon">⌕</span>
-          <span>Search chats</span>
-        </button>
-
-        <button class="sidebar-action" id="agentsButton">
-          <span class="action-icon">✧</span>
-          <span>Explore agents</span>
-        </button>
-
-      </div>
-
-      <!-- Conversation history -->
-      <div class="history-area">
-
-        <div class="history-title">Your chats</div>
-
-        <div class="conversation-list" id="conversationList">
-
-          <div class="history-empty">
-            Your conversations will appear here.
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Bottom sidebar -->
-      <div class="sidebar-footer">
-
-        <button class="sidebar-action" id="upgradeButton">
-          <span class="action-icon">✧</span>
-          <span>Upgrade plan</span>
-        </button>
-
-        <button class="sidebar-action" id="settingsButton">
-          <span class="action-icon">⚙</span>
-          <span>Settings</span>
-        </button>
-
-        <button class="account-button" id="accountButton">
-
-          <div class="account-avatar" id="userAvatar">T</div>
-
-          <div class="account-information">
-            <strong id="userName">Guest User</strong>
-            <span id="userPlan">Free plan</span>
-          </div>
-
-          <span class="account-menu-icon">⋯</span>
-
-        </button>
-
-      </div>
-
-    </aside>
-
-    <!-- MAIN APPLICATION -->
-    <main class="main-panel">
-
-      <!-- Top navigation -->
-      <header class="topbar">
-
-        <div class="topbar-left">
-
-          <button class="menu-button" id="sidebarOpen" aria-label="Open sidebar">
-            ☰
-          </button>
-
-          <button class="mobile-brand" id="mobileBrand">
-            Titan AI <span>⌄</span>
-          </button>
-
-        </div>
-
-        <div class="topbar-right">
-
-          <button class="model-button" id="modelButton">
-            <span class="model-status"></span>
-            <span id="currentModel">Titan AI</span>
-            <span>⌄</span>
-          </button>
-
-        </div>
-
-      </header>
-
-      <!-- Model menu -->
-      <div class="model-menu" id="modelMenu" hidden>
-
-        <div class="model-menu-heading">Choose an intelligence mode</div>
-
-        <button class="model-option active" data-mode="general">
-          <span>✧</span>
-          <span>
-            <strong>General</strong>
-            <small>Everyday intelligence</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="coding">
-          <span>⌘</span>
-          <span>
-            <strong>Coding</strong>
-            <small>Software and programming</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="writing">
-          <span>✎</span>
-          <span>
-            <strong>Writing</strong>
-            <small>Create and improve content</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="learning">
-          <span>▤</span>
-          <span>
-            <strong>Learning</strong>
-            <small>Understand and study</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="analysis">
-          <span>◉</span>
-          <span>
-            <strong>Analysis</strong>
-            <small>Reasoning and problem solving</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="business">
-          <span>▧</span>
-          <span>
-            <strong>Business</strong>
-            <small>Business planning and strategy</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="research">
-          <span>⌕</span>
-          <span>
-            <strong>Research</strong>
-            <small>Explore information</small>
-          </span>
-        </button>
-
-        <button class="model-option" data-mode="agent">
-          <span>✧</span>
-          <span>
-            <strong>Agent</strong>
-            <small>Assisted multi-step tasks</small>
-          </span>
-        </button>
-
-      </div>
-
-      <!-- CHAT CONTENT -->
-      <section class="chat-content" id="chatContent">
-
-        <!-- Welcome screen -->
-        <div class="welcome-screen" id="welcomeScreen">
-
-          <div class="welcome-logo">
-            <div class="welcome-logo-inner">T</div>
-          </div>
-
-          <h1>What can I help with?</h1>
-
-          <p class="welcome-subtitle">
-            Your ideas. Your questions. One intelligent workspace.
-          </p>
-
-          <div class="suggestion-grid">
-
-            <button class="suggestion-card" data-prompt="Help me learn something new.">
-              <span class="suggestion-icon">▤</span>
-              <span>
-                <strong>Learn something</strong>
-                <small>Explore new knowledge</small>
-              </span>
-            </button>
-
-            <button class="suggestion-card" data-prompt="Help me write something professional.">
-              <span class="suggestion-icon">✎</span>
-              <span>
-                <strong>Write anything</strong>
-                <small>Ideas, articles and documents</small>
-              </span>
-            </button>
-
-            <button class="suggestion-card" data-prompt="Help me write and debug some code.">
-              <span class="suggestion-icon">⌘</span>
-              <span>
-                <strong>Write code</strong>
-                <small>Build software and apps</small>
-              </span>
-            </button>
-
-            <button class="suggestion-card" data-prompt="Help me develop a business strategy.">
-              <span class="suggestion-icon">◈</span>
-              <span>
-                <strong>Build a business</strong>
-                <small>Turn ideas into plans</small>
-              </span>
-            </button>
-
-          </div>
-
-        </div>
-
-        <!-- Conversation messages -->
-        <div class="messages-container" id="messagesContainer" hidden>
-        </div>
-
-        <!-- Loading indicator -->
-        <div class="typing-indicator" id="typingIndicator" hidden>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-      </section>
-
-      <!-- MESSAGE COMPOSER -->
-      <footer class="composer-section">
-
-        <div class="composer-container">
-
-          <textarea
-            id="messageInput"
-            placeholder="Message Titan AI"
-            rows="1"
-            maxlength="12000"
-            aria-label="Message Titan AI"
-          ></textarea>
-
-          <div class="composer-toolbar">
-
-            <div class="composer-left">
-
-              <button class="composer-tool" id="attachButton" title="Attach files">
-                <span>＋</span>
-              </button>
-
-              <button class="composer-tool web-tool" id="webButton">
-                <span>⌕</span>
-                <span>Search</span>
-              </button>
-
-              <button class="composer-tool" id="toolsButton">
-                <span>⚙</span>
-                <span>Tools</span>
-              </button>
-
-            </div>
-
-            <div class="composer-right">
-
-              <span class="composer-mode" id="composerMode">
-                General
-              </span>
-
-              <button class="send-button" id="sendButton" aria-label="Send message">
-                ↑
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        <div class="composer-disclaimer">
-          Titan AI can make mistakes. Check important information.
-        </div>
-
-      </footer>
-
-    </main>
-
-  </div>
-
-  <!-- Mobile sidebar overlay -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <!-- Authentication dialog -->
-  <div class="modal-overlay" id="authModal" hidden>
-
-    <div class="auth-modal">
-
-      <button class="modal-close" id="closeAuthModal">×</button>
-
-      <div class="auth-logo">T</div>
-
-      <h2 id="authTitle">Welcome to Titan AI</h2>
-
-      <p id="authDescription">
-        Sign in to continue to your intelligent workspace.
-      </p>
-
-      <form id="authForm">
-
-        <label for="authName" id="authNameLabel" hidden>Full name</label>
-        <input
-          type="text"
-          id="authName"
-          placeholder="Your full name"
-          autocomplete="name"
-          hidden
-        >
-
-        <label for="authEmail">Email address</label>
-        <input
-          type="email"
-          id="authEmail"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
-
-        <label for="authPassword">Password</label>
-        <input
-          type="password"
-          id="authPassword"
-          placeholder="Enter your password"
-          autocomplete="current-password"
-          required
-        >
-
-        <button type="submit" class="auth-submit" id="authSubmit">
-          Sign in
-        </button>
-
-      </form>
-
-      <p class="auth-switch">
-        <span id="authSwitchText">Don't have an account?</span>
-        <button type="button" id="switchAuthMode">Create account</button>
-      </p>
-
-      <p class="auth-message" id="authMessage"></p>
-
-    </div>
-
-  </div>
-
-  <!-- Toast notifications -->
-  <div class="toast" id="toast"></div>
-
-  <!-- Appwrite SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
-
-  <!-- Main application -->
-  <script src="app.js"></script>
-
-</body>
-</html>
+/* =====================================================
+   TITAN AI — MAIN STYLESHEET
+   ChatGPT-style interface + Purple Glassmorphism
+   Continuous animated smoke atmosphere
+===================================================== */
+
+/* -------------------------
+   1. ROOT VARIABLES
+------------------------- */
+
+:root {
+  --bg: #100b1c;
+  --bg-secondary: #171025;
+  --sidebar: rgba(15, 10, 27, 0.91);
+
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+
+  --purple: #9b6cff;
+  --purple-light: #bd9aff;
+  --purple-dark: #7041d9;
+  --purple-glow: rgba(155, 108, 255, 0.32);
+
+  --text: #f5f0ff;
+  --text-secondary: #b3a9c5;
+  --text-muted: #81758f;
+
+  --border: rgba(210, 180, 255, 0.11);
+  --border-hover: rgba(185, 145, 255, 0.3);
+
+  --danger: #ff7272;
+
+  --sidebar-width: 265px;
+  --topbar-height: 64px;
+
+  --font: "DM Sans", sans-serif;
+  --heading-font: "Space Grotesk", sans-serif;
+
+  --transition: 0.25s ease;
+}
+
+/* -------------------------
+   2. RESET
+------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* -------------------------
+   3. ANIMATED SMOKE
+------------------------- */
+
+.titan-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(87, 45, 145, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #100b1c,
+      #130d22,
+      #0d0918
+    );
+}
+
+/* Atmospheric cloud layers */
+
+.smoke {
+  position: absolute;
+  width: 75vw;
+  height: 75vw;
+  min-width: 450px;
+  min-height: 450px;
+  max-width: 1100px;
+  max-height: 1100px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.smoke-one {
+  top: -35%;
+  left: -20%;
+
+  background:
+    radial-gradient(
+      ellipse at 40% 40%,
+      rgba(125, 66, 235, 0.85),
+      rgba(94, 42, 170, 0.35) 35%,
+      transparent 70%
+    );
+
+  animation: smokeDriftOne 28s ease-in-out infinite alternate;
+}
+
+.smoke-two {
+  right: -25%;
+  bottom: -40%;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(171, 99, 255, 0.75),
+      rgba(98, 53, 180, 0.35) 40%,
+      transparent 72%
+    );
+
+  animation: smokeDriftTwo 34s ease-in-out infinite alternate;
+}
+
+.smoke-three {
+  top: 20%;
+  left: 30%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(91, 64, 190, 0.7),
+      rgba(136, 69, 211, 0.2) 40%,
+      transparent 72%
+    );
+
+  animation: smokeDriftThree 40s ease-in-out infinite alternate;
+}
+
+/* Additional atmospheric glow */
+
+.atmosphere-glow {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(
+      ellipse at 25% 35%,
+      rgba(120, 75, 230, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 75% 65%,
+      rgba(175, 85, 255, 0.09),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(70, 35, 120, 0.10),
+      transparent 60%
+    );
+
+  animation: atmospherePulse 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes smokeDriftOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  35% {
+    transform: translate3d(15vw, 12vh, 0) scale(1.2) rotate(45deg);
+  }
+
+  70% {
+    transform: translate3d(5vw, 25vh, 0) scale(0.95) rotate(100deg);
+  }
+
+  100% {
+    transform: translate3d(22vw, 8vh, 0) scale(1.3) rotate(160deg);
+  }
+}
+
+@keyframes smokeDriftTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+
+  40% {
+    transform: translate3d(-18vw, -14vh, 0) scale(0.9) rotate(-55deg);
+  }
+
+  75% {
+    transform: translate3d(-8vw, -25vh, 0) scale(1.25) rotate(-110deg);
+  }
+
+  100% {
+    transform: translate3d(-25vw, -10vh, 0) scale(1) rotate(-170deg);
+  }
+}
+
+@keyframes smokeDriftThree {
+  0% {
+    transform: translate3d(-5vw, 5vh, 0) scale(0.9);
+  }
+
+  50% {
+    transform: translate3d(12vw, -12vh, 0) scale(1.3);
+  }
+
+  100% {
+    transform: translate3d(-12vw, 15vh, 0) scale(1.05);
+  }
+}
+
+@keyframes atmospherePulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scale(1.12) rotate(8deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.95) rotate(-8deg);
+    opacity: 0.75;
+  }
+}
+
+/* -------------------------
+   4. APPLICATION LAYOUT
+------------------------- */
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* -------------------------
+   5. SIDEBAR
+------------------------- */
+
+.sidebar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  height: 100%;
+  padding: 15px 12px 12px;
+
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  transition:
+    transform 0.3s ease,
+    width 0.3s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  padding: 0 7px;
+  margin-bottom: 23px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #b58aff,
+    #7640d8
+  );
+
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+
+  box-shadow: 0 0 22px var(--purple-glow);
+}
+
+.sidebar-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 23px;
+  transition: var(--transition);
+}
+
+.sidebar-toggle:hover {
+  background: var(--surface-hover);
+  color: white;
+}
+
+/* Navigation */
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 29px;
+}
+
+.sidebar-action {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+
+  color: var(--text-secondary);
+  background: transparent;
+  border-radius: 10px;
+
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.sidebar-action:hover {
+  color: white;
+  background: var(--surface-hover);
+  transform: translateX(2px);
+}
+
+.sidebar-action.active {
+  color: white;
+  background: rgba(153, 103, 255, 0.15);
+}
+
+.action-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  font-size: 19px;
+  color: var(--purple-light);
+}
+
+/* History */
+
+.history-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 5px;
+}
+
+.history-title {
+  padding: 0 9px;
+  margin-bottom: 13px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.history-empty {
+  padding: 12px 9px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: var(--transition);
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+  color: white;
+  background: var(--surface-hover);
+}
+
+.conversation-item span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+}
+
+/* Sidebar bottom */
+
+.sidebar-footer {
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.account-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 7px;
+  margin-top: 8px;
+  background: transparent;
+  border-radius: 10px;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.account-button:hover {
+  background: var(--surface-hover);
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a77aff,
+    #6539ba
+  );
+
+  color: white;
+  font-weight: 700;
+}
+
+.account-information {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-information strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.account-information span {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.account-menu-icon {
+  color: var(--text-muted);
+  font-size: 21px;
+}
+
+/* -------------------------
+   6. MAIN PANEL
+------------------------- */
+
+.main-panel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* -------------------------
+   7. TOPBAR
+------------------------- */
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: var(--topbar-height);
+  padding: 0 27px;
+
+  background: rgba(16, 11, 28, 0.32);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-button {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 19px;
+}
+
+.menu-button:hover {
+  background: var(--surface-hover);
+  color: white;
+}
+
+.mobile-brand {
+  display: none;
+  background: transparent;
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mobile-brand span {
+  color: var(--purple-light);
+}
+
+.model-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  color: var(--text);
+  font-size: 12.5px;
+  transition: var(--transition);
+}
+
+.model-button:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+.model-status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a77aff;
+  box-shadow: 0 0 9px var(--purple);
+}
+
+/* Model dropdown */
+
+.model-menu {
+  position: absolute;
+  z-index: 30;
+  top: 56px;
+  right: 20px;
+  width: 285px;
+  max-height: min(75vh, 520px);
+  overflow-y: auto;
+  padding: 12px;
+
+  background: rgba(25, 17, 40, 0.97);
+  border: 1px solid var(--border-hover);
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+.model-menu-heading {
+  padding: 7px 9px 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.model-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: var(--transition);
+}
+
+.model-option:hover,
+.model-option.active {
+  background: rgba(155, 108, 255, 0.13);
+  color: white;
+}
+
+.model-option > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: rgba(155, 108, 255, 0.15);
+  color: var(--purple-light);
+  font-size: 17px;
+}
+
+.model-option > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.model-option strong {
+  font-size: 12.5px;
+}
+
+.model-option small {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+/* -------------------------
+   8. CHAT CONTENT
+------------------------- */
+
+.chat-content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.welcome-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 850px;
+  padding: 30px 25px 35px;
+  margin: 0 auto;
+  text-align: center;
+  animation: welcomeAppear 0.7s ease both;
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Welcome logo */
+
+.welcome-logo {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(184, 145, 255, 0.25),
+    rgba(105, 57, 190, 0.14)
+  );
+
+  border: 1px solid rgba(190, 150, 255, 0.28);
+
+  box-shadow:
+    0 0 30px rgba(151, 95, 255, 0.16),
+    inset 0 0 20px rgba(255, 255, 255, 0.035);
+}
+
+.welcome-logo-inner {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    #bd98ff,
+    #7543d5
+  );
+
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 26px;
+  font-weight: 700;
+
+  box-shadow: 0 0 20px rgba(159, 104, 255, 0.4);
+}
+
+.welcome-screen h1 {
+  margin-bottom: 12px;
+  font-family: var(--heading-font);
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  color: white;
+}
+
+.welcome-subtitle {
+  max-width: 440px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* Suggestion cards */
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 590px;
+}
+
+.suggestion-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 73px;
+  padding: 14px;
+
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  text-align: left;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-3px);
+  background: rgba(155, 108, 255, 0.1);
+  border-color: var(--border-hover);
+  box-shadow: 0 10px 30px rgba(95, 50, 160, 0.13);
+}
+
+.suggestion-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 11px;
+
+  background: rgba(160, 111, 255, 0.13);
+  color: var(--purple-light);
+  font-size: 19px;
+}
+
+.suggestion-card > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.suggestion-card strong {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.suggestion-card small {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+/* -------------------------
+   9. MESSAGES
+------------------------- */
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 790px;
+  padding: 28px 25px 45px;
+  margin: 0 auto;
+  gap: 27px;
+}
+
+.message {
+  display: flex;
+  gap: 13px;
+  width: 100%;
+  animation: messageAppear 0.3s ease both;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message-avatar {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a77aff, #6237bd);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.message-body {
+  max-width: calc(100% - 45px);
+  min-width: 0;
+  line-height: 1.8;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.message.user .message-body {
+  max-width: 80%;
+  padding: 12px 17px;
+  border-radius: 19px 19px 5px 19px;
+  background: rgba(133, 83, 220, 0.22);
+  border: 1px solid rgba(176, 135, 255, 0.13);
+}
+
+.message.assistant .message-body {
+  flex: 1;
+}
+
+.message.assistant .message-body p {
+  margin-bottom: 12px;
+}
+
+.message.assistant .message-body pre {
+  overflow-x: auto;
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.message.assistant .message-body code {
+  font-family: monospace;
+  font-size: 12.5px;
+}
+
+.message.assistant .message-body ul,
+.message.assistant .message-body ol {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.message-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.message-actions button {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.message-actions button:hover {
+  color: white;
+  background: var(--surface-hover);
+}
+
+/* Typing animation */
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 8px 15px;
+  margin: 0 auto 20px;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple-light);
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* -------------------------
+   10. COMPOSER
+------------------------- */
+
+.composer-section {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 15px 24px 13px;
+
+  background: linear-gradient(
+    to top,
+    rgba(16, 11, 28, 0.95),
+    rgba(16, 11, 28, 0.65),
+    transparent
+  );
+}
+
+.composer-container {
+  width: 100%;
+  max-width: 790px;
+  padding: 13px 14px 10px;
+  margin: 0 auto;
+
+  background: rgba(35, 25, 51, 0.76);
+  border: 1px solid rgba(190, 151, 255, 0.22);
+  border-radius: 19px;
+
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.composer-container:focus-within {
+  border-color: rgba(176, 135, 255, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(155, 108, 255, 0.075),
+    0 8px 40px rgba(0, 0, 0, 0.25);
+}
+
+#messageInput {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  max-height: 190px;
+  padding: 6px 5px 12px;
+  resize: none;
+  overflow-y: auto;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#messageInput::placeholder {
+  color: #9c90ac;
+}
+
+#messageInput:focus {
+  outline: none;
+}
+
+/* Composer toolbar */
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.composer-left,
+.composer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 9px;
+
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+
+  transition: var(--transition);
+}
+
+.composer-tool:hover {
+  background: var(--surface-hover);
+  color: white;
+}
+
+.composer-tool > span:first-child {
+  color: var(--purple-light);
+  font-size: 16px;
+}
+
+.composer-mode {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(155, 108, 255, 0.12);
+  color: var(--purple-light);
+  font-size: 10.5px;
+}
+
+.send-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #b58bff,
+    #7844da
+  );
+
+  color: white;
+  font-size: 23px;
+  font-weight: 600;
+
+  box-shadow: 0 3px 15px rgba(140, 87, 255, 0.23);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.send-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 23px rgba(140, 87, 255, 0.42);
+}
+
+.send-button:active {
+  transform: scale(0.93);
+}
+
+.send-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.composer-disclaimer {
+  padding-top: 10px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* -------------------------
+   11. AUTHENTICATION MODAL
+------------------------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+  padding: 20px;
+
+  background: rgba(5, 3, 12, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 32px;
+
+  background: rgba(28, 19, 44, 0.97);
+  border: 1px solid var(--border-hover);
+  border-radius: 20px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+
+  animation: modalAppear 0.3s ease both;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 22px;
+}
+
+.modal-close:hover {
+  background: var(--surface-hover);
+  color: white;
+}
+
+.auth-logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #b58aff, #7540d0);
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.auth-modal h2 {
+  margin-bottom: 9px;
+  font-family: var(--heading-font);
+  font-size: 22px;
+}
+
+.auth-modal > p {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+#authForm {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  gap: 9px;
+}
+
+#authForm label {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+#authForm input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  color: white;
+  outline: none;
+  transition: var(--transition);
+}
+
+#authForm input:focus {
+  border-color: var(--purple);
+}
+
+#authForm input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 9px;
+
+  background: linear-gradient(135deg, #ad83ff, #7844d5);
+  color: white;
+  font-weight: 700;
+
+  transition: var(--transition);
+}
+
+.auth-submit:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.auth-switch {
+  margin-top: 19px;
+  text-align: center;
+}
+
+.auth-switch button {
+  background: transparent;
+  color: var(--purple-light);
+  font-weight: 600;
+}
+
+.auth-message {
+  margin-top: 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* -------------------------
+   12. TOAST
+------------------------- */
+
+.toast {
+  position: fixed;
+  z-index: 200;
+  right: 20px;
+  bottom: 25px;
+
+  max-width: calc(100vw - 40px);
+  padding: 12px 18px;
+  border: 1px solid var(--border-hover);
+  border-radius: 11px;
+
+  background: rgba(34, 23, 52, 0.96);
+  color: white;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  transition: 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------
+   13. SCROLLBARS
+------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 113, 229, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 113, 229, 0.3);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(177, 139, 255, 0.55);
+}
+
+/* -------------------------
+   14. MOBILE SIDEBAR OVERLAY
+------------------------- */
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* -------------------------
+   15. RESPONSIVE DESIGN
+------------------------- */
+
+@media (max-width: 900px) {
+
+  :root {
+    --sidebar-width: 245px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .messages-container {
+    max-width: 760px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  body {
+    overflow: hidden;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(285px, 85vw);
+    height: 100dvh;
+
+    transform: translateX(-105%);
+    box-shadow: 15px 0 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .sidebar-toggle {
+    display: grid;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  .mobile-brand {
+    display: block;
+  }
+
+  .topbar {
+    height: 57px;
+    padding: 0 13px;
+  }
+
+  .topbar-left {
+    gap: 9px;
+  }
+
+  .topbar-right {
+    gap: 5px;
+  }
+
+  .model-button {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .welcome-screen {
+    justify-content: center;
+    padding: 20px 17px;
+  }
+
+  .welcome-logo {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-logo-inner {
+    width: 37px;
+    height: 37px;
+    font-size: 22px;
+  }
+
+  .welcome-screen h1 {
+    font-size: 27px;
+    letter-spacing: -0.9px;
+  }
+
+  .welcome-subtitle {
+    max-width: 310px;
+    font-size: 12px;
+    margin-bottom: 25px;
+  }
+
+  .suggestion-grid {
+    gap: 9px;
+  }
+
+  .suggestion-card {
+    min-height: 70px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .suggestion-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .suggestion-card strong {
+    font-size: 11px;
+  }
+
+  .suggestion-card small {
+    font-size: 9px;
+  }
+
+  .composer-section {
+    padding: 10px 12px 9px;
+  }
+
+  .composer-container {
+    padding: 11px 10px 9px;
+    border-radius: 16px;
+  }
+
+  #messageInput {
+    font-size: 13px;
+  }
+
+  .composer-tool {
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .composer-disclaimer {
+    font-size: 9px;
+    padding-top: 8px;
+  }
+
+  .messages-container {
+    padding: 22px 14px 35px;
+    gap: 22px;
+  }
+
+  .message-body {
+    font-size: 13px;
+  }
+
+  .model-menu {
+    top: 51px;
+    right: 10px;
+    width: min(285px, calc(100vw - 20px));
+  }
+
+}
+
+@media (max-width: 390px) {
+
+  .welcome-screen h1 {
+    font-size: 24px;
+  }
+
+  .suggestion-card {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .suggestion-card small {
+    font-size: 8.5px;
+  }
+
+  .composer-tool > span:last-child {
+    display: none;
+  }
+
+  .composer-left {
+    gap: 3px;
+  }
+
+}
+
+/* -------------------------
+   16. LIGHT THEME SUPPORT
+------------------------- */
+
+body.light-theme {
+  --bg: #f5f1fc;
+  --bg-secondary: #ffffff;
+  --sidebar: rgba(255, 255, 255, 0.91);
+
+  --surface: rgba(105, 72, 155, 0.055);
+  --surface-hover: rgba(105, 72, 155, 0.1);
+  --surface-strong: rgba(105, 72, 155, 0.13);
+
+  --text: #251a35;
+  --text-secondary: #655875;
+  --text-muted: #897c99;
+
+  --border: rgba(105, 72, 155, 0.13);
+  --border-hover: rgba(125, 80, 200, 0.3);
+}
+
+body.light-theme .titan-atmosphere {
+  background: linear-gradient(135deg, #f9f6ff, #eee6fb);
+}
+
+body.light-theme .smoke {
+  opacity: 0.13;
+}
+
+body.light-theme .topbar {
+  background: rgba(250, 247, 255, 0.48);
+}
+
+body.light-theme .composer-container {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+body.light-theme #messageInput {
+  color: #251a35;
+}
+
+body.light-theme .welcome-screen h1 {
+  color: #251a35;
+}
+
+body.light-theme .suggestion-card {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+body.light-theme .model-menu,
+body.light-theme .auth-modal {
+  background: rgba(250, 247, 255, 0.98);
+}
+
+body.light-theme #authForm input {
+  color: #251a35;
+  background: rgba(105, 72, 155, 0.05);
+}
+
+/* -------------------------
+   17. INTERACTION POLISH
+------------------------- */
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transition-duration: 0.08s;
+}
+
+::selection {
+  background: rgba(160, 110, 255, 0.35);
+  color: white;
+}
+
+/* Smooth entry for dynamic UI */
+
+.sidebar-action,
+.suggestion-card,
+.model-option,
+.composer-tool,
+.send-button {
+  -webkit-user-select: none;
+  user-select: none;
+}
