@@ -43,7 +43,9 @@ function requireEnv() {
     .map(([key]) => key);
 
   if (missing.length) {
-    throw new Error(`Missing server configuration: ${missing.join(", ")}`);
+    throw new Error(
+      `Missing server configuration: ${missing.join(", ")}`
+    );
   }
 }
 
@@ -52,11 +54,15 @@ function queryEqual(attribute, value) {
 }
 
 function makeUrl(path, params = {}) {
-  const url = new URL(`${ENDPOINT.replace(/\/$/, "")}${path}`);
+  const url = new URL(
+    `${ENDPOINT.replace(/\/$/, "")}${path}`
+  );
 
   for (const [key, value] of Object.entries(params)) {
     if (Array.isArray(value)) {
-      value.forEach(item => url.searchParams.append(key, item));
+      value.forEach(item => {
+        url.searchParams.append(key, item);
+      });
     } else if (value !== undefined && value !== null) {
       url.searchParams.set(key, value);
     }
@@ -68,6 +74,10 @@ function makeUrl(path, params = {}) {
 async function appwriteRequest(path, options = {}) {
   const apiKey = options.apiKey;
 
+  if (!apiKey) {
+    throw new Error("Appwrite function credentials are unavailable.");
+  }
+
   const headers = {
     "Content-Type": "application/json",
     "X-Appwrite-Project": PROJECT_ID,
@@ -75,15 +85,21 @@ async function appwriteRequest(path, options = {}) {
     ...(options.headers || {})
   };
 
-  const response = await fetch(makeUrl(path, options.params), {
-    method: options.method || "GET",
-    headers,
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
+  const response = await fetch(
+    makeUrl(path, options.params),
+    {
+      method: options.method || "GET",
+      headers,
+      body: options.body
+        ? JSON.stringify(options.body)
+        : undefined
+    }
+  );
 
   const text = await response.text();
 
   let data = {};
+
   try {
     data = text ? JSON.parse(text) : {};
   } catch {
@@ -91,7 +107,9 @@ async function appwriteRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(data.message || `Appwrite request failed (${response.status}).`);
+    throw new Error(
+      data.message || `Appwrite request failed (${response.status}).`
+    );
   }
 
   return data;
@@ -114,7 +132,9 @@ async function verifyUser(jwt) {
   );
 
   if (!response.ok) {
-    throw new Error("Your session is invalid or expired. Please sign in again.");
+    throw new Error(
+      "Your session is invalid or expired. Please sign in again."
+    );
   }
 
   return response.json();
@@ -128,7 +148,12 @@ function privatePermissions(userId) {
   ];
 }
 
-async function createDocument(collectionId, data, userId, apiKey) {
+async function createDocument(
+  collectionId,
+  data,
+  userId,
+  apiKey
+) {
   return appwriteRequest(
     `/databases/${DATABASE_ID}/collections/${collectionId}/documents`,
     {
@@ -143,7 +168,11 @@ async function createDocument(collectionId, data, userId, apiKey) {
   );
 }
 
-async function getDocument(collectionId, documentId, apiKey) {
+async function getDocument(
+  collectionId,
+  documentId,
+  apiKey
+) {
   return appwriteRequest(
     `/databases/${DATABASE_ID}/collections/${collectionId}/documents/${encodeURIComponent(documentId)}`,
     { apiKey }
@@ -156,7 +185,7 @@ async function getHistory(conversationId, apiKey) {
     {
       apiKey,
       params: {
-        queries: [
+        "queries[]": [
           queryEqual("conversationId", conversationId),
           `limit(${MAX_HISTORY})`
         ]
@@ -170,7 +199,14 @@ async function getHistory(conversationId, apiKey) {
   }));
 }
 
-async function saveMessage(userId, conversationId, role, content, mode, apiKey) {
+async function saveMessage(
+  userId,
+  conversationId,
+  role,
+  content,
+  mode,
+  apiKey
+) {
   return createDocument(
     MESSAGES_ID,
     {
@@ -187,7 +223,9 @@ async function saveMessage(userId, conversationId, role, content, mode, apiKey) 
 }
 
 async function generateAnswer(mode, history, message) {
-  const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+  const ai = new GoogleGenAI({
+    apiKey: GEMINI_API_KEY
+  });
 
   const instructions = MODES[mode] || MODES.general;
 
@@ -215,7 +253,9 @@ async function generateAnswer(mode, history, message) {
   const answer = result.text?.trim();
 
   if (!answer) {
-    throw new Error("The AI provider returned an empty answer. Please try again.");
+    throw new Error(
+      "The AI provider returned an empty answer. Please try again."
+    );
   }
 
   return answer;
@@ -223,14 +263,27 @@ async function generateAnswer(mode, history, message) {
 
 export default async ({ req, res, log, error }) => {
   try {
-    requireEnv();
-
     if (req.method !== "POST") {
       return json(res, {
         success: false,
         message: "Use POST for Titan AI requests."
       }, 405);
     }
+
+    const body = req.bodyJson || {};
+    const operation = body.operation || "chat";
+
+    // HEALTH CHECK: Does not require a user session.
+    if (operation === "health") {
+      return json(res, {
+        success: true,
+        service: "Titan AI Backend",
+        status: "online"
+      });
+    }
+
+    // Validate configuration for normal AI requests.
+    requireEnv();
 
     const apiKey = req.headers["x-appwrite-key"];
 
@@ -241,20 +294,10 @@ export default async ({ req, res, log, error }) => {
       }, 500);
     }
 
+    // Verify the signed-in user.
     const jwt = req.headers["x-appwrite-user-jwt"];
     const user = await verifyUser(jwt);
     const userId = user.$id;
-
-    const body = req.bodyJson || {};
-    const operation = body.operation || "chat";
-
-    if (operation === "health") {
-      return json(res, {
-        success: true,
-        service: "Titan AI Backend",
-        status: "online"
-      });
-    }
 
     if (operation !== "chat") {
       return json(res, {
@@ -321,7 +364,10 @@ export default async ({ req, res, log, error }) => {
       conversationId = conversation.$id;
     }
 
-    const history = await getHistory(conversationId, apiKey);
+    const history = await getHistory(
+      conversationId,
+      apiKey
+    );
 
     await saveMessage(
       userId,
@@ -332,7 +378,11 @@ export default async ({ req, res, log, error }) => {
       apiKey
     );
 
-    const answer = await generateAnswer(mode, history, message);
+    const answer = await generateAnswer(
+      mode,
+      history,
+      message
+    );
 
     await saveMessage(
       userId,
@@ -369,7 +419,8 @@ export default async ({ req, res, log, error }) => {
 
     return json(res, {
       success: false,
-      message: err.message || "Titan AI encountered an unexpected error."
+      message: err.message ||
+        "Titan AI encountered an unexpected error."
     }, 500);
   }
 };
