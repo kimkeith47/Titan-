@@ -5,8 +5,8 @@ import { randomUUID } from "node:crypto";
 const ENDPOINT = process.env.APPWRITE_FUNCTION_API_ENDPOINT;
 const PROJECT_ID = process.env.APPWRITE_FUNCTION_PROJECT_ID;
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
-const CONVERSATIONS_ID = process.env.CONVERSATIONS_COLLECTION_ID;
-const MESSAGES_ID = process.env.MESSAGES_COLLECTION_ID;
+const CONVERSATIONS_ID = process.env.CONVERSATIONS_ID;
+const MESSAGES_ID = process.env.MESSAGES_ID;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
