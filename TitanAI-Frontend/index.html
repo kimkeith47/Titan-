@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1c">
+
+  <title>Titan AI</title>
+  <meta name="description" content="Titan AI — Your intelligent workspace.">
+
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Animated atmosphere -->
+  <div class="titan-atmosphere">
+    <div class="smoke smoke-one"></div>
+    <div class="smoke smoke-two"></div>
+    <div class="smoke smoke-three"></div>
+    <div class="atmosphere-glow"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-header">
+
+        <a href="#" class="brand" id="brandHome">
+          <div class="brand-icon">T</div>
+          <span>Titan AI</span>
+        </a>
+
+        <button class="sidebar-toggle" id="sidebarClose" aria-label="Close sidebar">
+          <span>‹</span>
+        </button>
+
+      </div>
+
+      <!-- Main navigation -->
+      <div class="sidebar-navigation">
+
+        <button class="sidebar-action active" id="newChatButton">
+          <span class="action-icon">＋</span>
+          <span>New chat</span>
+        </button>
+
+        <button class="sidebar-action" id="searchButton">
+          <span class="action-icon">⌕</span>
+          <span>Search chats</span>
+        </button>
+
+        <button class="sidebar-action" id="agentsButton">
+          <span class="action-icon">✧</span>
+          <span>Explore agents</span>
+        </button>
+
+      </div>
+
+      <!-- Conversation history -->
+      <div class="history-area">
+
+        <div class="history-title">Your chats</div>
+
+        <div class="conversation-list" id="conversationList">
+
+          <div class="history-empty">
+            Your conversations will appear here.
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom sidebar -->
+      <div class="sidebar-footer">
+
+        <button class="sidebar-action" id="upgradeButton">
+          <span class="action-icon">✧</span>
+          <span>Upgrade plan</span>
+        </button>
+
+        <button class="sidebar-action" id="settingsButton">
+          <span class="action-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+
+        <button class="account-button" id="accountButton">
+
+          <div class="account-avatar" id="userAvatar">T</div>
+
+          <div class="account-information">
+            <strong id="userName">Guest User</strong>
+            <span id="userPlan">Free plan</span>
+          </div>
+
+          <span class="account-menu-icon">⋯</span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN APPLICATION -->
+    <main class="main-panel">
+
+      <!-- Top navigation -->
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button class="menu-button" id="sidebarOpen" aria-label="Open sidebar">
+            ☰
+          </button>
+
+          <button class="mobile-brand" id="mobileBrand">
+            Titan AI <span>⌄</span>
+          </button>
+
+        </div>
+
+        <div class="topbar-right">
+
+          <button class="model-button" id="modelButton">
+            <span class="model-status"></span>
+            <span id="currentModel">Titan AI</span>
+            <span>⌄</span>
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- Model menu -->
+      <div class="model-menu" id="modelMenu" hidden>
+
+        <div class="model-menu-heading">Choose an intelligence mode</div>
+
+        <button class="model-option active" data-mode="general">
+          <span>✧</span>
+          <span>
+            <strong>General</strong>
+            <small>Everyday intelligence</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="coding">
+          <span>⌘</span>
+          <span>
+            <strong>Coding</strong>
+            <small>Software and programming</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="writing">
+          <span>✎</span>
+          <span>
+            <strong>Writing</strong>
+            <small>Create and improve content</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="learning">
+          <span>▤</span>
+          <span>
+            <strong>Learning</strong>
+            <small>Understand and study</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="analysis">
+          <span>◉</span>
+          <span>
+            <strong>Analysis</strong>
+            <small>Reasoning and problem solving</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="business">
+          <span>▧</span>
+          <span>
+            <strong>Business</strong>
+            <small>Business planning and strategy</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="research">
+          <span>⌕</span>
+          <span>
+            <strong>Research</strong>
+            <small>Explore information</small>
+          </span>
+        </button>
+
+        <button class="model-option" data-mode="agent">
+          <span>✧</span>
+          <span>
+            <strong>Agent</strong>
+            <small>Assisted multi-step tasks</small>
+          </span>
+        </button>
+
+      </div>
+
+      <!-- CHAT CONTENT -->
+      <section class="chat-content" id="chatContent">
+
+        <!-- Welcome screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+
+          <div class="welcome-logo">
+            <div class="welcome-logo-inner">T</div>
+          </div>
+
+          <h1>What can I help with?</h1>
+
+          <p class="welcome-subtitle">
+            Your ideas. Your questions. One intelligent workspace.
+          </p>
+
+          <div class="suggestion-grid">
+
+            <button class="suggestion-card" data-prompt="Help me learn something new.">
+              <span class="suggestion-icon">▤</span>
+              <span>
+                <strong>Learn something</strong>
+                <small>Explore new knowledge</small>
+              </span>
+            </button>
+
+            <button class="suggestion-card" data-prompt="Help me write something professional.">
+              <span class="suggestion-icon">✎</span>
+              <span>
+                <strong>Write anything</strong>
+                <small>Ideas, articles and documents</small>
+              </span>
+            </button>
+
+            <button class="suggestion-card" data-prompt="Help me write and debug some code.">
+              <span class="suggestion-icon">⌘</span>
+              <span>
+                <strong>Write code</strong>
+                <small>Build software and apps</small>
+              </span>
+            </button>
+
+            <button class="suggestion-card" data-prompt="Help me develop a business strategy.">
+              <span class="suggestion-icon">◈</span>
+              <span>
+                <strong>Build a business</strong>
+                <small>Turn ideas into plans</small>
+              </span>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Conversation messages -->
+        <div class="messages-container" id="messagesContainer" hidden>
+        </div>
+
+        <!-- Loading indicator -->
+        <div class="typing-indicator" id="typingIndicator" hidden>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+      </section>
+
+      <!-- MESSAGE COMPOSER -->
+      <footer class="composer-section">
+
+        <div class="composer-container">
+
+          <textarea
+            id="messageInput"
+            placeholder="Message Titan AI"
+            rows="1"
+            maxlength="12000"
+            aria-label="Message Titan AI"
+          ></textarea>
+
+          <div class="composer-toolbar">
+
+            <div class="composer-left">
+
+              <button class="composer-tool" id="attachButton" title="Attach files">
+                <span>＋</span>
+              </button>
+
+              <button class="composer-tool web-tool" id="webButton">
+                <span>⌕</span>
+                <span>Search</span>
+              </button>
+
+              <button class="composer-tool" id="toolsButton">
+                <span>⚙</span>
+                <span>Tools</span>
+              </button>
+
+            </div>
+
+            <div class="composer-right">
+
+              <span class="composer-mode" id="composerMode">
+                General
+              </span>
+
+              <button class="send-button" id="sendButton" aria-label="Send message">
+                ↑
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="composer-disclaimer">
+          Titan AI can make mistakes. Check important information.
+        </div>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Authentication dialog -->
+  <div class="modal-overlay" id="authModal" hidden>
+
+    <div class="auth-modal">
+
+      <button class="modal-close" id="closeAuthModal">×</button>
+
+      <div class="auth-logo">T</div>
+
+      <h2 id="authTitle">Welcome to Titan AI</h2>
+
+      <p id="authDescription">
+        Sign in to continue to your intelligent workspace.
+      </p>
+
+      <form id="authForm">
+
+        <label for="authName" id="authNameLabel" hidden>Full name</label>
+        <input
+          type="text"
+          id="authName"
+          placeholder="Your full name"
+          autocomplete="name"
+          hidden
+        >
+
+        <label for="authEmail">Email address</label>
+        <input
+          type="email"
+          id="authEmail"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="authPassword">Password</label>
+        <input
+          type="password"
+          id="authPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" class="auth-submit" id="authSubmit">
+          Sign in
+        </button>
+
+      </form>
+
+      <p class="auth-switch">
+        <span id="authSwitchText">Don't have an account?</span>
+        <button type="button" id="switchAuthMode">Create account</button>
+      </p>
+
+      <p class="auth-message" id="authMessage"></p>
+
+    </div>
+
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Appwrite SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+
+  <!-- Main application -->
+  <script src="app.js"></script>
+
+</body>
+</html>
